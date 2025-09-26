@@ -1,0 +1,133 @@
+/* --- Background animé --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ff6b6b, #f7b733, #6bc1ff, #9d50bb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* --- Conteneur principal --- */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 90%;
+    max-width: 1000px;
+    position: relative;
+}
+
+/* --- Layout horizontal après clic --- */
+.contact-container.horizontal-layout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* --- Div info & formulaire --- */
+.info, .formulaire {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    padding: 25px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    transition: all 1.5s ease;
+}
+
+/* Formulaire caché par défaut */
+.formulaire {
+    display: none;
+}
+
+/* Info text */
+.info p, .info a {
+    margin: 10px 0;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+}
+
+.info button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.info button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* Formulaire */
+.formulaire form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulaire input, .formulaire textarea {
+    padding: 12px;
+    border-radius: 30px; /* border-radius plus grand pour modernité */
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.formulaire button {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.3);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.formulaire button:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* le formulaire apparaît en dessous, pas de layout horizontal */
+    .contact-container.horizontal-layout {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,89 @@
+/* --- Background animé --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ff6b6b, #f7b733, #6bc1ff, #9d50bb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    color: white;
+}
+
+/* Animation gradient */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Header --- */
+header h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+/* --- Conteneur des compétences --- */
+.competences {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- Cartes --- */
+.card {
+    background: rgba(255, 255, 255, 0.1); /* effet verre */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* --- Titres et paragraphes --- */
+.card h2 {
+    margin: 15px 0;
+    font-size: 1.5rem;
+}
+
+.card p {
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* --- Couleurs spécifiques --- */
+.html-card {
+    border-top: 4px solid #e34c26; /* couleur HTML */
+}
+
+.css-card {
+    border-top: 4px solid #1572b6; /* couleur CSS */
+}
+
+.js-card {
+    border-top: 4px solid #f7df1e; /* couleur JS */
+    color: black; /* texte JS plus lisible sur jaune */
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 1000px) {
+    .competences {
+        flex-direction: column;
+        align-items: center;
+    }
+}

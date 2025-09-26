@@ -1,0 +1,111 @@
+/* --- Background animé --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ff6b6b, #f7b733, #6bc1ff, #9d50bb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Header --- */
+header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+header p {
+    font-weight: 300;
+    font-size: 1.2rem;
+}
+
+/* --- Conteneur des projets --- */
+.projets {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 90%;
+}
+
+/* --- Carte vidéo --- */
+.video-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1); /* fond flou */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    padding: 15px;
+    max-width: 500px;
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+}
+
+.video-card video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* --- Contrôles vidéos --- */
+.controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.controls i {
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.controls i:hover {
+    transform: scale(1.2);
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 900px) {
+    .projets {
+        flex-direction: column;
+        align-items: center;
+    }
+    .video-card {
+        max-width: 90%;
+    }
+}
+
+.google-sans-code{
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+  font-size: large;
+  color:#4a4e69;
+}

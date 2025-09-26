@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PortfolioMoraJason</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Tint&family=DynaPuff:wght@400..700&family=Frijole&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Nabla&family=New+Rocker&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+<link rel="icon" href="limage-de-marque.png" type="image/png">
+</head>
+<body>
+<div class="tete">
+    <div id="title">
+        <h1>Port<span>folio</span></h1>
+    </div>
+    <nav id="nav">
+        <button class="nav-btn" data-page="acceuil.html">Acceuil</button>
+        <button class="nav-btn" data-page="competences.html">Competences</button>
+        <button class="nav-btn" data-page="projets.html">Projets</button>
+        <button class="nav-btn" data-page="contact.html">Contacts</button>
+    </nav>
+    <i id="icone" class="fas fa-bars"></i>
+</div>
+
+<main id="main-content"></main>
+
+<script>
+const icone = document.getElementById("icone");
+const nav = document.getElementById("nav");
+const navButtons = document.querySelectorAll(".nav-btn");
+const main = document.getElementById("main-content");
+
+// Toggle menu
+icone.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+// Charger acceuil.html au démarrage
+window.addEventListener("DOMContentLoaded", () => {
+    loadPage("acceuil.html");
+});
+
+// Boutons navigation
+navButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const page = btn.dataset.page;
+        loadPage(page);
+        if(window.innerWidth <= 768) nav.classList.remove("active");
+    });
+});
+
+// Charger page dans <main>
+async function loadPage(page) {
+    const response = await fetch(page);
+    const html = await response.text();
+    main.innerHTML = html;
+
+    // ======= Code spécifique pour contact.html =======
+    if(page === "contact.html") {
+        const btn = document.getElementById('showFormBtn');
+        const contactContainer = document.querySelector('.contact-container');
+        const formDiv = document.getElementById('formulaire');
+
+        btn.addEventListener('click', () => {
+            formDiv.style.display = 'block';
+            if(window.innerWidth > 768){
+                contactContainer.classList.add('horizontal-layout');
+            }
+        });
+    }
+}
+
+// Boutons navigation
+navButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const page = btn.dataset.page;
+        loadPage(page);
+        if(window.innerWidth <= 768) nav.classList.remove("active");
+    });
+});
+</script>
+</body>
+</html>

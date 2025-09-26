@@ -1,0 +1,137 @@
+/* --- Body --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff6b6b, #f7b733, #6bc1ff, #9d50bb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Div tete fixe --- */
+.tete {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+/* Logo */
+
+#title h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: "Frijole", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+#title span {
+    color:#ff9f1c;
+    font-family: "Frijole", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Navigation desktop */
+nav {
+    display: flex;
+    gap: 15px;
+    overflow: visible;
+}
+
+/* Boutons navigation */
+nav button {
+    background-color: rgba(255,255,255,0.15);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateX(100%);
+    font-size:large;
+    width:30%;
+}
+
+/* Animation desktop */
+nav.active button {
+    animation: slideInDesktop 1s forwards;
+}
+
+@keyframes slideInDesktop {
+    0% { opacity: 0; transform: translateX(100%); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+nav button:hover {
+    background-color: rgba(255,255,255,0.3);
+}
+
+/* Icône menu */
+#icone {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #fff;
+    display: block;
+    z-index: 1001;
+    margin-right: 10%;
+}
+
+/* Main */
+main {
+    margin-top: 90px;
+    padding: 30px 5%;
+}
+
+/* --- Responsive mobile --- */
+@media screen and (max-width: 768px) {
+    #icone { display: block; }
+
+    nav {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 5%;
+        display: none;
+        background: rgba(0,0,0,0.85);
+        padding: 10px;
+        border-radius: 12px;
+        gap: 10px;
+        margin-right: 10%;
+    }
+
+    nav.active {
+        display: flex;
+        animation: slideInMobile 0.5s forwards;
+    }
+
+    @keyframes slideInMobile {
+        0% { opacity: 0; transform: translateY(-100%); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    nav button {
+        opacity: 1;
+        transform: translateY(0);
+        width: 100%;
+        text-align: center;
+    }
+}

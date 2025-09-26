@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="contac.css">
+</head>
+<body>
+    <header>
+        <h1>Contactez-moi</h1>
+    </header>
+
+    <main class="contact-container">
+        <div class="info" id="info">
+            <p>N<sup>o</sup> Téléphone: +261 37 78 943 00 sur Whatsapp</p>
+            <p>Facebook: <a href="#">facebook.com/monprofil</a></p>
+            <button id="showFormBtn">M'envoyer un e-mail</button>
+        </div>
+
+        <div class="formulaire" id="formulaire">
+            <form>
+                <label for="email">Votre e-mail :</label>
+                <input type="email" id="email" placeholder="exemple@mail.com" required>
+                <label for="message">Message :</label>
+                <textarea id="message" placeholder="Votre message..." rows="6" required></textarea>
+                <a href="mailto:jasonmora575@gmail.com"><button type="submit">Envoyer</button></a>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const btn = document.getElementById('showFormBtn');
+        const contactContainer = document.querySelector('.contact-container');
+        const formDiv = document.getElementById('formulaire');
+
+        btn.addEventListener('click', () => {
+            formDiv.style.display = 'block'; // afficher le formulaire
+            if(window.innerWidth > 768){
+                // aligner les div horizontalement avec espace entre
+                contactContainer.classList.add('horizontal-layout');
+            }
+        });
+    </script>
+</body>
+</html>
